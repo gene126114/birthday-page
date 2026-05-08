@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生日快乐 🎂</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e7, #fff0b3, #d8f3ff);
+      font-family: "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.16);
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+      object-fit: cover;
+      background: #f3f3f3;
+    }
+
+    .content {
+      padding: 24px 20px 28px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #ff4f87;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: none;
+      border: none;
+      background: #ff5b8a;
+      color: #fff;
+      font-size: 16px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255,91,138,0.35);
+    }
+
+    .tip {
+      margin-top: 12px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 44px;
+      height: 58px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: rise linear infinite;
+      z-index: 1;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 58px;
+      width: 2px;
+      height: 55px;
+      background: rgba(0,0,0,0.15);
+      transform: translateX(-50%);
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img
+      class="photo"
+      src="https://s41.ax1x.com/2026/05/08/peq2z6S.jpg"
+      alt="生日图片"
+    />
+
+    <div class="content">
+      <h1>🎂 生日快乐 🎉</h1>
+      <p>
+        愿你新的一岁平安喜乐，<br>
+        所有美好都如约而至！✨
+      </p>
+
+      <button class="btn" id="playBtn">▶ 点击播放生日歌</button>
+      <div class="tip" id="tipText">正在尝试自动播放音乐...</div>
+    </div>
+  </div>
+
+  <audio id="birthdayMusic" loop preload="auto" playsinline webkit-playsinline>
+    <source src="生日快乐歌 (经典版)-库库小队.mp3" type="audio/mpeg">
+    你的浏览器不支持音频播放。
+  </audio>
+
+  <script>
+    const music = document.getElementById("birthdayMusic");
+    const playBtn = document.getElementById("playBtn");
+    const tipText = document.getElementById("tipText");
+
+    async function tryPlayMusic() {
+      try {
+        await music.play();
+        tipText.innerText = "生日歌正在播放中 🎵";
+      } catch (err) {
+        playBtn.style.display = "inline-block";
+        tipText.innerText = "浏览器拦截了自动播放，请点一下按钮播放音乐。";
+      }
+    }
+
+    playBtn.addEventListener("click", async () => {
+      try {
+        await music.play();
+        playBtn.style.display = "none";
+        tipText.innerText = "生日歌正在播放中 🎵";
+      } catch (err) {
+        tipText.innerText = "播放失败，请检查音乐链接是否正确。";
+      }
+    });
+
+    window.addEventListener("load", tryPlayMusic);
+
+    // 背景气球
+    const colors = ["#ff6b81", "#ffa502", "#70a1ff", "#7bed9f", "#ff9ff3", "#feca57"];
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.background = colors[Math.floor(Math.random() * colors.length)];
+      b.style.animationDuration = 8 + Math.random() * 8 + "s";
+      b.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(b);
+    }
+  </script>
+</body>
+</html>
